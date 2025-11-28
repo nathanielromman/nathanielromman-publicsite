@@ -1,0 +1,1338 @@
+/* =========================================================
+   RESET GLOBAL
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f2f0eb;
+  --text: #222;
+  --text-light: #555;
+  --accent: #000;
+  --font-title: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html, body {
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+
+
+/* =========================================================
+   NAVBAR PREMIUM (sin basura)
+========================================================= */
+.premium-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 170px;     /* altura fija */
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  z-index: 999;
+  transition: background .3s ease, border-bottom .3s ease;
+}
+
+/* fondo al hacer scroll */
+.nav-solid {
+  background: rgba(242,240,235,.95) !important;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  height: 170px !important;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.nav-logo img {
+  height: 180px;
+  width: auto;
+  object-fit: contain;
+  margin-top: -18px;   /* subir logo */
+}
+
+.nav-links {
+  display: flex;
+  gap: 42px;
+  align-items: center;
+  margin-top: -10px;   /* subir texto */
+}
+
+.nav-item {
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #444;
+  text-decoration: none;
+  font-weight: 300;
+  transition: .25s;
+}
+
+.nav-item:hover {
+  color: #000;
+}
+
+
+
+/* =========================================================
+   HERO
+========================================================= */
+.home-hero {
+  height: 100vh;
+  background-size: cover;
+  background-position: 50% 20%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0,0,0,.25),
+    rgba(0,0,0,.45)
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+  color: white;
+}
+
+.hero-kicker {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: 4.3rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto 25px;
+}
+
+.btn-hero-dark,
+.btn-hero-light,
+.contact-btn,
+.portfolio-btn,
+.cta-btn,
+.btn {
+  background-color: #c5a054 !important;
+  color: #ffffff !important;
+  border: none;
+  padding: 14px 26px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+.btn:hover,
+.btn-hero-dark:hover,
+.btn-hero-light:hover,
+.contact-btn:hover {
+  background-color: #a88a47 !important;
+  color: #fff !important;
+}
+
+
+
+/* =========================================================
+   ESPACIADO GLOBAL
+========================================================= */
+section {
+  padding: 140px 0;
+}
+
+.container-narrow {
+  max-width: 900px;
+  margin: auto;
+}
+
+.container-wide {
+  max-width: 1250px;
+  margin: auto;
+}
+
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+.home-intro-text {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  text-align: center;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+
+
+/* =========================================================
+   SERVICIOS
+========================================================= */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 55px;
+}
+
+.service-item {
+  text-align: left;
+}
+
+.service-kicker {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  opacity: .6;
+  letter-spacing: 2px;
+}
+
+.service-title {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  margin: 10px 0;
+}
+
+.service-text {
+  opacity: .75;
+  line-height: 1.55;
+}
+
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* =========================================================
+   ÚLTIMOS ÁLBUMES (home)
+========================================================= */
+.latest-title {
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 2.7rem;
+  margin-bottom: 45px;
+}
+
+.latest-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 35px;
+}
+
+.latest-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.portfolio-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: .5s ease;
+}
+
+.portfolio-card:hover .portfolio-img {
+  transform: scale(1.06);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: .4s ease;
+}
+
+.portfolio-card:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+.portfolio-title {
+  font-family: var(--font-title);
+  color: #fff;
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .4s ease;
+}
+
+.portfolio-card:hover .portfolio-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+  text-align: center;
+  padding: 60px 0;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  letter-spacing: 2px;
+}
+
+
+
+/* =========================================================
+   ABOUT — HERO
+========================================================= */
+.about-hero {
+  height: 80vh;
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.45)
+  );
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 900px;
+  text-align: center;
+}
+
+.about-hero-title {
+  font-family: var(--font-title);
+  font-size: 3.6rem;
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+.about-hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* =========================================================
+   ABOUT — TEXTO + IMAGEN
+========================================================= */
+.about-section {
+  padding: 140px 0;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+  align-items: center;
+}
+
+.about-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.about-heading {
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  margin-bottom: 25px;
+}
+
+.about-paragraph {
+  line-height: 1.6;
+  font-size: 1.05rem;
+  opacity: 0.8;
+  margin-bottom: 18px;
+}
+
+/* =========================================================
+   ABOUT — BLOQUES 3 COLUMNAS
+========================================================= */
+.about-blocks {
+  padding: 130px 0;
+}
+
+.about-container-wide {
+  max-width: 1350px;
+  margin: auto;
+}
+
+.about-3grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.about-block-img {
+  width: 100%;
+  height: auto; /* mejor flujo natural */
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+
+.about-block-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.about-block-text {
+  opacity: 0.75;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* =========================================================
+   ABOUT — CTA FINAL
+========================================================= */
+.about-cta {
+  padding: 150px 0;
+  background: var(--bg);
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-3grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-3grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-title {
+    font-size: 2.6rem;
+  }
+}
+
+
+
+/* =========================================================
+   PORTFOLIO PAGE
+========================================================= */
+.portfolio-page {
+  padding: 150px 0 170px;
+}
+
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.portfolio-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+}
+
+.portfolio-subtitle {
+  font-size: 1rem;
+  opacity: .7;
+}
+
+/* grid editorial */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 35px;
+}
+
+.portfolio-card-page {
+  height: 360px;
+}
+
+.portfolio-card-page .portfolio-img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-title-overlay {
+  font-family: var(--font-title);
+  color: #fff;
+  font-size: 1.6rem;
+}
+
+
+
+/* ================= ALBUM HERO ================= */
+.album-hero {
+  height: 70vh;
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.album-hero-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.album-hero-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  letter-spacing: 2px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* ================= ALBUM DESCRIPTION ================= */
+.album-description {
+  padding: 120px 0 60px;
+}
+
+.album-description-text {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ================= ALBUM GRID (4 columnas) ================= */
+.album-gallery {
+  padding-bottom: 120px;
+}
+
+.album-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.album-grid-item {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.album-grid-img {
+  width: 100%;
+  height: auto;          /* ✔ se ve completa la foto */
+  display: block;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.album-grid-img:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .album-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+}
+
+
+/* ============================================================
+   CONTACT — HERO
+============================================================ */
+.contact-hero {
+  height: 70vh;
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.contact-hero-overlay {
+  background: rgba(0,0,0,0.35);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-hero-title {
+  font-family: var(--font-title);
+  font-size: 4rem;
+  color: white;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   CONTACT — FORM
+============================================================ */
+.contact-section {
+  padding: 150px 0;
+}
+
+.contact-container {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-heading {
+  font-family: var(--font-title);
+  font-size: 2.7rem;
+  margin-bottom: 10px;
+}
+
+.contact-subheading {
+  opacity: 0.75;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid rgba(0,0,0,0.2);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  background: #fff;
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+.form-full {
+  grid-column: span 2;
+}
+
+.contact-btn {
+  grid-column: span 2;
+  background: #000;
+  color: white;
+  padding: 14px 32px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background: #333;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-full,
+  .contact-btn {
+    grid-column: span 1;
+  }
+}
+
+/* Parallax sencillo */
+.home-hero-parallax {
+  background-attachment: fixed;
+}
+
+/* Sección legacy */
+.home-legacy {
+  padding: 120px 0;
+  background: #f5f2ec;
+}
+
+.home-legacy-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.home-legacy-left {
+  text-align: left;
+}
+
+.legacy-kicker {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.legacy-title {
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.home-legacy-center .legacy-img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.home-legacy-right {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.legacy-right-title {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.legacy-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 28px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  border-radius: 2px;
+  background: #b48a2b;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Carrusel */
+.home-carousel {
+  padding: 100px 0 60px;
+}
+
+.home-carousel-title {
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.home-carousel-subtitle {
+  text-align: center;
+  opacity: 0.7;
+  margin-bottom: 25px;
+}
+
+.home-carousel-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 0 40px 10px;
+}
+
+.home-carousel-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.home-carousel-strip::-webkit-scrollbar-thumb {
+  background: #ccc;
+}
+
+.home-carousel-item img {
+  height: 260px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Premios */
+.home-awards {
+  padding: 90px 0;
+  background: #f8f5ee;
+}
+
+.home-awards-title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.home-awards-subtitle {
+  opacity: 0.7;
+  margin-bottom: 30px;
+}
+
+.home-awards-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.home-award-logo {
+  max-height: 40px;
+  object-fit: contain;
+}
+
+/* Video */
+.home-video {
+  padding: 100px 0;
+}
+
+.home-video-title {
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.home-video-subtitle {
+  text-align: center;
+  opacity: 0.7;
+  margin-bottom: 30px;
+}
+
+.home-video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+}
+
+.home-video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Marcas */
+.home-brands {
+  padding: 70px 0;
+}
+
+.home-brands-title {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+.home-brands-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px;
+}
+
+.home-brand-logo {
+  max-height: 40px;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+/* Imagen servicios */
+.service-img {
+  width: 100%;
+  height: auto;          /* ✔ se ve completa */
+  object-fit: contain;   /* ✔ no recorta */
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: #f7f7f7;   /* opcional — para que no se vea vacío */
+  padding: 8px;          /* opcional — un respiro estético */
+}
+
+
+/* Responsive básico */
+@media (max-width: 992px) {
+  .home-legacy-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .home-carousel-strip {
+    padding: 0 20px 10px;
+  }
+}
+
+.premium-footer {
+  background: #d1cdc6;
+  color: #fff;
+  padding: 50px 20px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 40px;
+}
+
+.footer-left p,
+.footer-links p {
+  margin: 6px 0;
+}
+
+.footer-links a {
+  color: #c5a054;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ICONOS A LA DERECHA */
+.footer-social {
+  display: flex;
+  gap: 18px;
+  font-size: 22px;
+}
+
+.footer-icon {
+  color: #c5a054;
+  transition: 0.2s;
+}
+
+.footer-icon:hover {
+  color: #fff;
+}
+
+.footer-copy {
+  margin-top: 30px;
+  text-align: center;
+  color: #bbb;
+  font-size: 14px;
+}
+
+/* ================================
+   TABLET (≤ 1024px)
+================================ */
+@media (max-width: 1024px) {
+  .nav-container {
+    padding: 0 24px;
+  }
+
+  .nav-logo img {
+    height: 140px;
+    margin-top: -10px;
+  }
+
+  .nav-links {
+    gap: 26px;
+  }
+
+  section {
+    padding: 110px 0;
+  }
+
+  .home-legacy-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .latest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================
+   MOBILE (≤ 768px)
+================================ */
+@media (max-width: 768px) {
+  /* NAVBAR */
+  .premium-navbar {
+    height: 110px;
+  }
+
+  .nav-container {
+    padding: 0 16px;
+    justify-content: space-between;
+  }
+
+  .nav-logo img {
+    height: 80px;
+    margin-top: 0;
+  }
+
+  .nav-links {
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  .nav-item {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+  }
+
+  /* HERO */
+  .home-hero {
+    height: 80vh;
+    background-position: center center;
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+
+  .hero-content {
+    max-width: 90%;
+  }
+
+  /* ESPACIADOS */
+  section {
+    padding: 90px 0;
+  }
+
+  /* HOME – SECCIONES */
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .latest-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .home-legacy-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-carousel-strip {
+    padding: 0 16px 10px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .about-3grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-page {
+    padding: 120px 0 130px;
+  }
+
+  /* ALBUM GRID ya tiene media, solo suavizamos padding */
+  .album-grid {
+    padding: 0 16px;
+  }
+
+  /* CONTACTO */
+  .contact-section {
+    padding: 110px 0;
+  }
+
+  .contact-heading {
+    font-size: 2.1rem;
+  }
+
+  .contact-hero-title {
+    font-size: 2.7rem;
+  }
+
+  /* FOOTER */
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+/* ================================
+   MOBILE PEQUEÑO (≤ 480px)
+================================ */
+/* =========================================================
+   MOBILE UNIVERSAL PADDING FIX
+   Aplica padding lateral a TODAS las secciones en móviles
+========================================================= */
+@media (max-width: 768px) {
+  section,
+  .container-wide,
+  .container-narrow,
+  .about-container,
+  .about-container-wide,
+  .contact-container,
+  .album-grid,
+  .portfolio-grid {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Evitar que el navbar tape el contenido */
+  .premium-navbar {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+/* ================================
+   DESKTOP XXL (≥ 1440px)
+================================ */
+@media (min-width: 1440px) {
+  .container-wide {
+    max-width: 1350px;
+  }
+
+  .hero-title {
+    font-size: 4.8rem;
+  }
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 999;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #333;
+  transition: 0.3s;
+}
+
+/* ANIMACIÓN */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* MOBILE MENU */
+@media (max-width: 850px) {
+  .nav-links {
+    position: absolute;
+    top: 170px;
+    right: 0;
+    width: 100%;
+    background: rgba(242,240,235,0.97);
+    flex-direction: column;
+    gap: 25px;
+    padding: 45px 0;
+    text-align: center;
+    display: none;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — ESPACIADO LATERAL GLOBAL
+   Evita que todo quede pegado a las orillas en móvil/tablet
+========================================================= */
+
+@media (max-width: 1024px) {
+  section,
+  .container-narrow,
+  .container-wide,
+  .home-legacy-inner,
+  .about-container,
+  .about-container-wide,
+  .portfolio-page,
+  .album-description,
+  .album-gallery,
+  .contact-container {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  section,
+  .container-narrow,
+  .container-wide,
+  .home-legacy-inner,
+  .about-container,
+  .about-container-wide,
+  .portfolio-page,
+  .album-description,
+  .album-gallery,
+  .contact-container {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section,
+  .container-narrow,
+  .container-wide,
+  .home-legacy-inner,
+  .about-container,
+  .about-container-wide,
+  .portfolio-page,
+  .album-description,
+  .album-gallery,
+  .contact-container {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+}
+
+/* ================================
+   HOME — Últimos Álbumes (Desktop)
+================================ */
+@media (min-width: 1024px) {
+
+  .latest-title {
+    font-size: 2.2rem;      /* antes 2.7rem */
+  }
+
+  .portfolio-title {
+    font-size: 1.2rem;      /* antes 1.5rem */
+  }
+
+  .portfolio-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .latest-grid {
+    gap: 28px;              /* menos espacio */
+  }
+
+  .portfolio-card {
+    border-radius: 8px;
+  }
+}
